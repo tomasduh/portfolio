@@ -1,0 +1,750 @@
+---
+// Portfolio — Tomas Javier Duarte
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomas Duarte — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #06090F;
+      --bg2:      #0A0F1A;
+      --bg3:      #0D1420;
+      --border:   rgba(255,255,255,0.07);
+      --border2:  rgba(255,255,255,0.12);
+      --cyan:     #00C2D4;
+      --cyan2:    #48D9EA;
+      --text:     #E8EDF5;
+      --muted:    #8896A8;
+      --muted2:   #5A6A7A;
+      --rule:     rgba(255,255,255,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* AMBIENT GLOW */
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 10%, rgba(0,194,212,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(0,119,182,0.06) 0%, transparent 65%);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 1.4rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(6,9,15,0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+    .nav-wordmark span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-contact-btn {
+      font-size: 0.72rem; color: var(--text); text-decoration: none;
+      padding: 0.45rem 1.1rem; border: 1px solid var(--border2);
+      border-radius: 4px; transition: all 0.2s; font-weight: 500;
+    }
+    .nav-contact-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      padding: 9rem 4rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    /* LEFT */
+    .hero-left { position: relative; }
+    .hero-eyebrow {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 2rem;
+    }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .hero-name .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-rule {
+      width: 48px; height: 2px;
+      background: var(--cyan);
+      margin: 2.5rem 0;
+      opacity: 0.7;
+    }
+    .hero-subtitle {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    /* big decorative initials */
+    .hero-deco {
+      position: absolute;
+      bottom: -3rem; left: -1rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 13rem; font-weight: 800;
+      line-height: 1;
+      color: rgba(0,194,212,0.04);
+      pointer-events: none; user-select: none;
+      letter-spacing: -0.06em;
+    }
+
+    /* RIGHT */
+    .hero-right {}
+    .hero-quote {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--text);
+      border-left: 2px solid var(--cyan);
+      padding-left: 1.8rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+    .hero-desc {
+      font-size: 0.88rem; line-height: 1.9;
+      color: var(--muted); margin-bottom: 2.5rem;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+    .hero-stats {
+      display: flex; gap: 0;
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .stat {
+      flex: 1; padding: 1.2rem 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.65rem; color: var(--muted2); margin-top: 0.25rem; letter-spacing: 0.05em; }
+    .hero-cta { display: flex; gap: 1rem; }
+    .btn-cyan {
+      background: var(--cyan); color: #000;
+      padding: 0.85rem 2rem; border-radius: 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-cyan:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,194,212,0.3); }
+    .btn-outline-dark {
+      border: 1px solid var(--border2); color: var(--text);
+      padding: 0.85rem 2rem; border-radius: 4px;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em;
+      text-decoration: none; display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline-dark:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; z-index: 1; padding: 6rem 4rem; }
+    .section-header {
+      display: flex; align-items: flex-end; gap: 2rem;
+      margin-bottom: 4rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem; font-weight: 800; line-height: 0.8;
+      color: rgba(0,194,212,0.1);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--text);
+    }
+    .section-rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 0.5rem; }
+
+    /* ─── EXPERIENCE — editorial rows on dark ─── */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1px 1fr auto;
+      gap: 0 2.5rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .exp-meta { padding-top: 0.2rem; }
+    .exp-company {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.3rem;
+    }
+    .exp-location { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .exp-period {
+      font-size: 0.65rem; color: var(--cyan);
+      font-weight: 600; letter-spacing: 0.1em;
+    }
+    .exp-divider {
+      width: 1px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      position: relative;
+    }
+    .exp-divider::before {
+      content: ''; position: absolute;
+      top: 0; left: -3px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+    }
+    .exp-content { padding-top: 0.1rem; }
+    .exp-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text); margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .exp-bullets li {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.65;
+      padding-left: 1rem; position: relative;
+    }
+    .exp-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--cyan); }
+    .exp-index {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem; font-weight: 800;
+      color: rgba(0,194,212,0.08);
+      line-height: 1; align-self: flex-start;
+      padding-top: 0;
+    }
+
+    /* ─── SKILLS — editorial pull quote + chips ─── */
+    .skills-layout {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem;
+    }
+    .skills-left {}
+    .skills-pullquote {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700; font-style: italic;
+      line-height: 1.45; color: var(--text);
+      border-left: 2px solid var(--cyan);
+      padding-left: 1.8rem; margin-bottom: 2.5rem;
+    }
+    .lang-block { display: flex; flex-direction: column; gap: 0; }
+    .lang-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0; border-bottom: 1px solid var(--rule);
+    }
+    .lang-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+    .lang-badge {
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(0,194,212,0.08);
+      border: 1px solid rgba(0,194,212,0.2);
+      padding: 0.25rem 0.7rem; border-radius: 100px;
+    }
+    .edu-block { margin-top: 2.5rem; }
+    .edu-item { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .edu-degree { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .edu-school { font-size: 0.72rem; color: var(--muted); }
+
+    .skills-right {}
+    .skills-category { margin-bottom: 2rem; }
+    .skills-cat-label {
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 0.9rem;
+    }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem; border-radius: 4px;
+      font-size: 0.78rem; font-weight: 500; color: var(--muted);
+      transition: all 0.2s;
+    }
+    .chip:hover { background: rgba(0,194,212,0.07); border-color: rgba(0,194,212,0.3); color: var(--text); }
+
+    /* ─── PROJECTS — editorial grid + glass ─── */
+    .projects-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .project-card {
+      background: var(--bg);
+      padding: 2.5rem; position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .project-card:hover { background: var(--bg2); }
+    .project-card::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover::after { transform: scaleX(1); }
+    .project-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 4.5rem; font-weight: 800; line-height: 1;
+      color: rgba(0,194,212,0.06);
+      position: absolute; top: 1rem; right: 1.5rem;
+    }
+    .project-cat {
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 1rem;
+    }
+    .project-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.6rem; line-height: 1.2;
+    }
+    .project-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .project-link {
+      font-size: 0.72rem; font-weight: 600; color: var(--cyan);
+      text-decoration: none; letter-spacing: 0.1em;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* ─── CONTACT ─── */
+    .contact-wrap {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .contact-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    }
+    .contact-heading .accent {
+      display: block;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .contact-rule { width: 40px; height: 2px; background: var(--cyan); margin: 1.5rem 0; opacity: 0.6; }
+    .contact-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+    .contact-items { display: flex; flex-direction: column; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.3rem 0; border-bottom: 1px solid var(--rule);
+    }
+    .contact-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(0,194,212,0.08); border: 1px solid rgba(0,194,212,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.6rem; color: var(--muted2); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.15rem; }
+    .contact-val { font-size: 0.88rem; font-weight: 500; color: var(--text); text-decoration: none; transition: color 0.2s; }
+    .contact-val:hover { color: var(--cyan); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding: 8rem 1.5rem 4rem; }
+      .hero-deco { font-size: 7rem; bottom: -1rem; }
+      .hero-name { font-size: clamp(3rem, 12vw, 5rem); }
+      section { padding: 4rem 1.5rem; }
+      .section-num { font-size: 3rem; }
+      .section-title { font-size: 1.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+      .exp-divider { display: none; }
+      .exp-index { display: none; }
+      .skills-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 3rem; padding: 2.5rem; }
+      .hero-stats { overflow: hidden; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1;
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between;
+      font-size: 0.68rem; color: var(--muted2);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <nav>
+    <span class="nav-wordmark">Tomas<span>.</span>dev</span>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-contact-btn">Get in touch</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" style="padding-top:9rem;">
+    <div class="hero-left" id="hero-left">
+      <p class="hero-eyebrow">Full Stack Developer — Colombia</p>
+      <h1 class="hero-name">
+        TOMAS<span class="line2">DUARTE</span>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-subtitle">PHP · JS · Node · Vue · React</p>
+      <div class="hero-deco">TD</div>
+    </div>
+
+    <div class="hero-right" id="hero-right">
+      <p class="hero-quote">"Passionate about tackling complex problems and leveraging AI tools to deliver smarter, faster solutions."</p>
+      <p class="hero-desc">
+        IT Engineer with a focus on Software Development. Experienced in leading projects and managing timelines. Currently building digital campaigns for <strong>Disney, Hulu, Netflix</strong> and Paramount at Probability, New York.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years Exp.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Companies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-cyan">Get in touch</a>
+        <a href="#experience" class="btn-outline-dark">View work ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPERIENCE ─── -->
+  <section id="experience" style="background: var(--bg2);">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">Experience</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Probability</div>
+          <div class="exp-location">New York, US</div>
+          <div class="exp-period">Feb 2025 – Present</div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-content">
+          <div class="exp-role">Full Stack Developer</div>
+          <ul class="exp-bullets">
+            <li>Migrated systems from Vue 2 to Vue 3, refactoring and adopting new architectures</li>
+            <li>Built digital campaigns for Disney, Hulu, Netflix, and Paramount</li>
+            <li>Pixel-perfect Figma-to-code implementation following UI/UX best practices</li>
+            <li>Integrated Gemini Vision API for image analysis and AI-generated content detection</li>
+            <li>Used GPT, Gemini, and Claude for testing, security validation, and code quality</li>
+          </ul>
+        </div>
+        <div class="exp-index">I</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">GroupBook</div>
+          <div class="exp-location">Florida, US</div>
+          <div class="exp-period">Jun 2024 – Oct 2025</div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-content">
+          <div class="exp-role">Full Stack Developer</div>
+          <ul class="exp-bullets">
+            <li>Implemented user notifications using Laravel and automated scripts</li>
+            <li>Integrated with Google API to update hotel information in real time</li>
+            <li>Improved and automated admin workflows with Laravel and Next.js</li>
+          </ul>
+        </div>
+        <div class="exp-index">II</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Change Americas</div>
+          <div class="exp-location">Bogota, Colombia</div>
+          <div class="exp-period">Jul 2023 – Jun 2024</div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-content">
+          <div class="exp-role">Full Stack Developer</div>
+          <ul class="exp-bullets">
+            <li>Designed and modeled databases to optimize system structure and performance</li>
+            <li>Developed interactive dashboards for data analysis and strategic decisions</li>
+            <li>Created intuitive, visually appealing interfaces focused on UX</li>
+          </ul>
+        </div>
+        <div class="exp-index">III</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Big Holding</div>
+          <div class="exp-location">Medellin, Colombia</div>
+          <div class="exp-period">Jan 2023 – Jul 2023</div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-content">
+          <div class="exp-role">Full Stack Developer</div>
+          <ul class="exp-bullets">
+            <li>Designed and enhanced features like surveys and email notifications</li>
+            <li>Led agile task management and on-time project delivery</li>
+            <li>Expert in Vue.js, MySQL, Laravel, Git and version control</li>
+          </ul>
+        </div>
+        <div class="exp-index">IV</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ─── -->
+  <section id="skills">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">Skills & Background</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="skills-left">
+        <p class="skills-pullquote">"Core expertise in PHP/Laravel, JavaScript/TypeScript, Node.js, Vue.js, and React.js."</p>
+        <div class="lang-block">
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-badge">Advanced</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Spanish</span>
+            <span class="lang-badge">Native</span>
+          </div>
+        </div>
+        <div class="edu-block">
+          <div class="edu-item">
+            <div class="edu-degree">Computer Systems Engineering</div>
+            <div class="edu-school">Technological Units of Santander · 2019–2024</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">CS Development Engineer</div>
+            <div class="edu-school">Technological Units of Santander · 2019–2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-right">
+        <div class="skills-category">
+          <div class="skills-cat-label">Frontend</div>
+          <div class="chips-wrap">
+            <div class="chip">JavaScript</div>
+            <div class="chip">TypeScript</div>
+            <div class="chip">Vue.js 2 & 3</div>
+            <div class="chip">React.js</div>
+            <div class="chip">Next.js</div>
+            <div class="chip">Figma / UI-UX</div>
+          </div>
+        </div>
+        <div class="skills-category">
+          <div class="skills-cat-label">Backend</div>
+          <div class="chips-wrap">
+            <div class="chip">PHP / Laravel</div>
+            <div class="chip">Node.js</div>
+            <div class="chip">MySQL</div>
+            <div class="chip">MongoDB</div>
+            <div class="chip">RESTful APIs</div>
+          </div>
+        </div>
+        <div class="skills-category">
+          <div class="skills-cat-label">Tools & AI</div>
+          <div class="chips-wrap">
+            <div class="chip">Git & GitHub</div>
+            <div class="chip">Gemini Vision API</div>
+            <div class="chip">GPT / Claude</div>
+            <div class="chip">Agile / Scrum</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─── -->
+  <section id="projects" style="background: var(--bg2); padding-bottom: 0;">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">Selected Projects</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-cat">Fintech · Web App</div>
+        <div class="project-name">Drafiti — Credit Card Analyzer</div>
+        <p class="project-desc">Reading and analysis of credit card and bank statements with automated processing and intelligent categorization.</p>
+        <a href="https://drafiti.fly.dev/login" class="project-link" target="_blank">Live demo →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-cat">Entertainment · Web App</div>
+        <div class="project-name">Coex-Buster — Movie Rental</div>
+        <p class="project-desc">Full-stack movie rental web application with complete catalog management and rental tracking.</p>
+        <a href="https://github.com/cala-js/coex-buster" class="project-link" target="_blank">GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-cat">Messaging · Web App</div>
+        <div class="project-name">Mass Messaging Platform</div>
+        <p class="project-desc">Web application for mass messaging campaigns with automation, scheduling, and delivery tracking.</p>
+        <a href="https://github.com/tomasduh/mensajes" class="project-link" target="_blank">GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-cat">Institutional · Website</div>
+        <div class="project-name">UTS — University Website</div>
+        <p class="project-desc">Santander Technological Units institutional website serving the academic and research community.</p>
+        <a href="http://repositorio.uts.edu.co:8080/xmlui/handle/123456789/8309" class="project-link" target="_blank">View project →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div>
+        <h2 class="contact-heading">
+          Let's build<br />something
+          <span class="accent">great.</span>
+        </h2>
+        <div class="contact-rule"></div>
+        <p class="contact-sub">Open to full-time roles, freelance projects, and interesting collaborations. Based in Colombia, available for remote work worldwide. I respond within 24 hours.</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <a href="mailto:tomas@hellodebrain.com" class="contact-val">tomas@hellodebrain.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <a href="tel:+573125097994" class="contact-val">+57 312 509 7994</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <a href="https://www.linkedin.com/in/tomas-javier-duarte-841586224/" target="_blank" class="contact-val">tomas-javier-duarte</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <span class="contact-val" style="color:var(--muted)">Colombia — Remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Tomas Javier Duarte Herreño</span>
+    <span>Full Stack Developer</span>
+  </footer>
+
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero — left and right staggered
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('#hero-left',  { opacity: 0, x: -30, duration: 0.9, delay: 0.3 })
+      .from('#hero-right', { opacity: 0, x: 30,  duration: 0.9 }, '-=0.6');
+
+    // Experience items
+    gsap.utils.toArray('.exp-item').forEach((el, i) => {
+      gsap.from(el, {
+        opacity: 0, y: 20, duration: 0.8, ease: 'power2.out',
+        delay: i * 0.08,
+        scrollTrigger: { trigger: el, start: 'top 85%' }
+      });
+    });
+
+    // Skills pullquote
+    gsap.from('.skills-pullquote', {
+      opacity: 0, x: -20, duration: 0.8,
+      scrollTrigger: { trigger: '.skills-pullquote', start: 'top 80%' }
+    });
+
+    // Chips
+    gsap.utils.toArray('.chip').forEach((el, i) => {
+      gsap.from(el, {
+        opacity: 0, y: 10, duration: 0.4, delay: i * 0.04,
+        scrollTrigger: { trigger: '#skills', start: 'top 70%' }
+      });
+    });
+
+    // Project cards
+    gsap.utils.toArray('.project-card').forEach((el, i) => {
+      gsap.from(el, {
+        opacity: 0, y: 20, duration: 0.6, delay: i * 0.12, ease: 'power2.out',
+        scrollTrigger: { trigger: '#projects', start: 'top 80%' }
+      });
+    });
+
+    // Contact
+    gsap.from('.contact-wrap', {
+      opacity: 0, y: 30, duration: 0.8,
+      scrollTrigger: { trigger: '#contact', start: 'top 80%' }
+    });
+  </script>
+</body>
+</html>
