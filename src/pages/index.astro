@@ -701,11 +701,12 @@
   </section>
 
   <footer>
-    <span>© 2025 Tomas Javier Duarte Herreño</span>
+    <span>© <span id="year"></span> Tomas Javier Duarte Herreño</span>
     <span>Full Stack Developer</span>
   </footer>
 
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
     import gsap from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
     gsap.registerPlugin(ScrollTrigger);
