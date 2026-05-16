@@ -12,17 +12,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg:       #06090F;
-      --bg2:      #0A0F1A;
-      --bg3:      #0D1420;
+      --bg:       #060A10;
+      --bg2:      #0B1018;
+      --bg3:      #0F1520;
       --border:   rgba(255,255,255,0.07);
-      --border2:  rgba(255,255,255,0.12);
-      --cyan:     #00C2D4;
-      --cyan2:    #48D9EA;
-      --text:     #E8EDF5;
-      --muted:    #8896A8;
-      --muted2:   #5A6A7A;
-      --rule:     rgba(255,255,255,0.08);
+      --border2:  rgba(255,255,255,0.14);
+      --cyan:     #2DD4BF;
+      --cyan2:    #5EEAD4;
+      --text:     #EAF0F8;
+      --muted:    #96A8BC;
+      --muted2:   #5E7080;
+      --rule:     rgba(255,255,255,0.07);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -31,14 +31,16 @@
       color: var(--text);
       font-family: 'Space Grotesk', sans-serif;
       overflow-x: hidden;
+      font-feature-settings: 'kern' 1, 'liga' 1;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* AMBIENT GLOW */
     .bg-glow {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(ellipse 70% 55% at 15% 10%, rgba(0,194,212,0.07) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(0,119,182,0.06) 0%, transparent 65%);
+        radial-gradient(ellipse 70% 55% at 15% 10%, rgba(45,212,191,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(45,212,191,0.04) 0%, transparent 65%);
     }
 
     /* NAV */
@@ -85,16 +87,17 @@
     /* LEFT */
     .hero-left { position: relative; }
     .hero-eyebrow {
-      font-size: 0.65rem; font-weight: 600;
-      letter-spacing: 0.4em; text-transform: uppercase;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase;
       color: var(--cyan); margin-bottom: 2rem;
+      opacity: 0.85;
     }
     .hero-name {
       font-family: 'Syne', sans-serif;
       font-size: clamp(4rem, 8vw, 7.5rem);
       font-weight: 800;
-      line-height: 0.88;
-      letter-spacing: -0.04em;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
       color: var(--text);
     }
     .hero-name .line2 {
@@ -110,8 +113,8 @@
       opacity: 0.7;
     }
     .hero-subtitle {
-      font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.3em; text-transform: uppercase;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
       color: var(--muted);
     }
     /* big decorative initials */
@@ -121,7 +124,7 @@
       font-family: 'Syne', sans-serif;
       font-size: 13rem; font-weight: 800;
       line-height: 1;
-      color: rgba(0,194,212,0.04);
+      color: rgba(45,212,191,0.04);
       pointer-events: none; user-select: none;
       letter-spacing: -0.06em;
     }
@@ -130,19 +133,20 @@
     .hero-right {}
     .hero-quote {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.2rem, 2vw, 1.65rem);
-      font-weight: 700;
+      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+      font-weight: 600;
       font-style: italic;
-      line-height: 1.45;
+      line-height: 1.5;
       color: var(--text);
       border-left: 2px solid var(--cyan);
       padding-left: 1.8rem;
       margin-bottom: 2.5rem;
-      opacity: 0.9;
+      opacity: 0.85;
     }
     .hero-desc {
-      font-size: 0.88rem; line-height: 1.9;
+      font-size: 0.9rem; line-height: 2;
       color: var(--muted); margin-bottom: 2.5rem;
+      letter-spacing: 0.01em;
     }
     .hero-desc strong { color: var(--text); font-weight: 600; }
     .hero-stats {
@@ -176,7 +180,7 @@
       text-decoration: none; display: inline-block;
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-cyan:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,194,212,0.3); }
+    .btn-cyan:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(45,212,191,0.3); }
     .btn-outline-dark {
       border: 1px solid var(--border2); color: var(--text);
       padding: 0.85rem 2rem; border-radius: 4px;
@@ -197,12 +201,13 @@
     .section-num {
       font-family: 'Syne', sans-serif;
       font-size: 5rem; font-weight: 800; line-height: 0.8;
-      color: rgba(0,194,212,0.1);
+      color: rgba(45,212,191,0.08);
+      letter-spacing: -0.04em;
     }
     .section-title {
       font-family: 'Syne', sans-serif;
-      font-size: 2rem; font-weight: 800;
-      letter-spacing: -0.03em; color: var(--text);
+      font-size: 2.1rem; font-weight: 800;
+      letter-spacing: -0.04em; color: var(--text);
     }
     .section-rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 0.5rem; }
 
@@ -245,14 +250,14 @@
     }
     .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
     .exp-bullets li {
-      font-size: 0.8rem; color: var(--muted); line-height: 1.65;
+      font-size: 0.82rem; color: var(--muted); line-height: 1.75;
       padding-left: 1rem; position: relative;
     }
     .exp-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--cyan); }
     .exp-index {
       font-family: 'Syne', sans-serif;
       font-size: 3.5rem; font-weight: 800;
-      color: rgba(0,194,212,0.08);
+      color: rgba(45,212,191,0.08);
       line-height: 1; align-self: flex-start;
       padding-top: 0;
     }
@@ -264,10 +269,11 @@
     .skills-left {}
     .skills-pullquote {
       font-family: 'Syne', sans-serif;
-      font-size: 1.5rem; font-weight: 700; font-style: italic;
-      line-height: 1.45; color: var(--text);
+      font-size: 1.35rem; font-weight: 600; font-style: italic;
+      line-height: 1.55; color: var(--text);
       border-left: 2px solid var(--cyan);
       padding-left: 1.8rem; margin-bottom: 2.5rem;
+      opacity: 0.88;
     }
     .lang-block { display: flex; flex-direction: column; gap: 0; }
     .lang-item {
@@ -278,8 +284,8 @@
     .lang-badge {
       font-size: 0.62rem; font-weight: 600;
       letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--cyan); background: rgba(0,194,212,0.08);
-      border: 1px solid rgba(0,194,212,0.2);
+      color: var(--cyan); background: rgba(45,212,191,0.08);
+      border: 1px solid rgba(45,212,191,0.2);
       padding: 0.25rem 0.7rem; border-radius: 100px;
     }
     .edu-block { margin-top: 2.5rem; }
@@ -297,12 +303,12 @@
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .chip {
       background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1.1rem; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 0.5rem 1.1rem; border-radius: 6px;
       font-size: 0.78rem; font-weight: 500; color: var(--muted);
-      transition: all 0.2s;
+      transition: all 0.2s; letter-spacing: 0.01em;
     }
-    .chip:hover { background: rgba(0,194,212,0.07); border-color: rgba(0,194,212,0.3); color: var(--text); }
+    .chip:hover { background: rgba(45,212,191,0.08); border-color: rgba(45,212,191,0.28); color: var(--text); }
 
     /* ─── PROJECTS — editorial grid + glass ─── */
     .projects-grid {
@@ -327,7 +333,7 @@
     .project-num {
       font-family: 'Syne', sans-serif;
       font-size: 4.5rem; font-weight: 800; line-height: 1;
-      color: rgba(0,194,212,0.06);
+      color: rgba(45,212,191,0.06);
       position: absolute; top: 1rem; right: 1.5rem;
     }
     .project-cat {
@@ -366,7 +372,7 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .contact-rule { width: 40px; height: 2px; background: var(--cyan); margin: 1.5rem 0; opacity: 0.6; }
-    .contact-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+    .contact-sub { font-size: 0.88rem; color: var(--muted); line-height: 1.9; letter-spacing: 0.01em; }
     .contact-items { display: flex; flex-direction: column; }
     .contact-item {
       display: flex; align-items: center; gap: 1.2rem;
@@ -374,7 +380,7 @@
     }
     .contact-icon {
       width: 38px; height: 38px; border-radius: 8px;
-      background: rgba(0,194,212,0.08); border: 1px solid rgba(0,194,212,0.15);
+      background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.15);
       display: flex; align-items: center; justify-content: center;
       font-size: 1rem; flex-shrink: 0;
     }
