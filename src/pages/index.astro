@@ -366,8 +366,8 @@
 
   <!-- Language switch — fixed pill, top-right -->
   <div class="lang-switch">
-    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+    <button class="lang-btn active" id="btn-en">EN</button>
+    <button class="lang-btn" id="btn-es">ES</button>
   </div>
 
   <div class="layout">
@@ -722,6 +722,10 @@
       const yearsEl = document.getElementById('years-exp');
       if (yearsEl) yearsEl.textContent = (new Date().getFullYear() - 2021) + '+';
     }
+
+    // ── LANG BUTTONS ──
+    document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+    document.getElementById('btn-es').addEventListener('click', () => setLang('es'));
 
     // ── INIT ──
     document.getElementById('year').textContent = new Date().getFullYear();
