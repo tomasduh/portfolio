@@ -552,7 +552,7 @@
       <!-- ABOUT -->
       <section id="about">
         <p class="about-text">
-          IT Engineer focused on Software Development with <strong>4+ years</strong> building for companies across Colombia and the US. Currently creating digital campaigns for <span class="hl">Disney, Hulu, Netflix</span> and Paramount at <strong>Probability</strong> in New York — translating Figma designs into pixel-perfect, high-performance interfaces.
+          IT Engineer focused on Software Development with <strong><span id="years-exp"></span> years</strong> building for companies across Colombia and the US. Currently creating digital campaigns for <span class="hl">Disney, Hulu, Netflix</span> and Paramount at <strong>Probability</strong> in New York — translating Figma designs into pixel-perfect, high-performance interfaces.
         </p>
         <p class="about-text">
           I work across the full stack with <strong>PHP/Laravel, Vue.js, React, Node.js</strong> and modern AI tooling. I integrate <strong>Gemini Vision API, GPT and Claude</strong> to build smarter workflows and ship faster solutions.
@@ -823,6 +823,11 @@
   <script>
     // Year
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dynamic years of experience (started 2021)
+    const startYear = 2021;
+    const yearsExp = new Date().getFullYear() - startYear;
+    document.getElementById('years-exp').textContent = yearsExp + '+';
 
     // Spotlight cursor
     const spotlight = document.getElementById('spotlight');
